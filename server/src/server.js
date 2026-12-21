@@ -6,6 +6,9 @@ import helmet from "helmet";
 import morgan from "morgan";
 import { connectDatabase } from "./config/database.js";
 import authRouter from "./routes/auth.js";
+import dashboardRouter from "./routes/dashboard.js";
+import doctorsRouter from "./routes/doctors.js";
+import patientsRouter from "./routes/patients.js";
 
 dotenv.config();
 
@@ -23,6 +26,9 @@ app.get("/api/health", (_request, response) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/dashboard", dashboardRouter);
+app.use("/api/doctors", doctorsRouter);
+app.use("/api/patients", patientsRouter);
 
 app.use((_request, response) => {
   response.status(404).json({ message: "Route not found" });
