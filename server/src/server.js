@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
+import { connectDatabase } from "./config/database.js";
+import authRouter from "./routes/auth.js";
 
 dotenv.config();
 
@@ -20,6 +22,8 @@ app.get("/api/health", (_request, response) => {
   response.status(200).json({ status: "ok", service: "doctor-tracker-api" });
 });
 
+app.use("/api/auth", authRouter);
+
 app.use((_request, response) => {
   response.status(404).json({ message: "Route not found" });
 });
@@ -29,6 +33,9 @@ app.use((error, _request, response, _next) => {
   response.status(500).json({ message: "An unexpected error occurred" });
 });
 
-app.listen(port, () => {
-  console.log(`Doctor Tracker API listening on port ${port}`);
-});
+connectDatabase()
+  .then(() => app.listen(port, () => console.log(`Doctor Tracker API listening on port ${port}`)))
+  .catch((error) => {
+    console.error("Could not start Doctor Tracker API", error.message);
+    process.exit(1);
+  });
