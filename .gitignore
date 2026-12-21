@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+dist/
+coverage/
+
+# Local configuration and secrets
+.env
+.env.local
+!.env.example
+
+# Logs and editor files
+*.log
+.DS_Store
+.vscode/
+
+# Temporary PDF-inspection files
+tmp/
